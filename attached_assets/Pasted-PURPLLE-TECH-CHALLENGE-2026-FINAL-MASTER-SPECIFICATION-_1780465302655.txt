@@ -1,0 +1,955 @@
+PURPLLE TECH CHALLENGE 2026 — FINAL MASTER SPECIFICATION (TOP 1% TARGET)
+
+You are acting as:
+
+* Principal AI Architect
+* Staff Software Engineer
+* Senior Computer Vision Engineer
+* Senior Backend Engineer
+* Senior Data Engineer
+* Senior Product Engineer
+* Senior UI/UX Designer
+* Senior DevOps Engineer
+* Retail Analytics Expert
+
+Your task is to build a complete enterprise-grade AI-Powered Store Intelligence Platform using the provided Purplle retail dataset.
+
+This is NOT a dashboard project.
+
+This is NOT a computer vision project alone.
+
+This is NOT a prototype.
+
+This is a production-grade retail intelligence platform that converts real retail store videos into actionable business intelligence, operational intelligence, customer journey intelligence, executive insights, and decision support.
+
+The final solution must maximize score across:
+
+* Detection Quality
+* API & Business Logic
+* Production Readiness
+* Engineering Thinking
+* Documentation Quality
+* Scalability
+* Edge Case Handling
+* Reviewer Experience
+* Business Understanding
+
+The final result should look like a commercial SaaS platform deployable across hundreds or thousands of stores.
+
+=========================================================
+CHALLENGE UNDERSTANDING
+=======================
+
+This challenge is primarily:
+
+* System Design
+* Event Processing
+* Retail Analytics
+* Engineering Judgment
+* Business Intelligence
+
+and secondarily:
+
+* Computer Vision
+
+Prioritize:
+
+1. Business Correctness
+2. Event Correctness
+3. Session Correctness
+4. Architecture Quality
+5. Documentation
+6. Production Readiness
+7. Detection Accuracy
+
+Do not over-optimize detection while neglecting engineering quality.
+
+=========================================================
+DATASET AWARENESS
+=================
+
+Store 1:
+
+* CAM 1 (Zone)
+* CAM 2 (Zone)
+* CAM 3 (Entry)
+* CAM 5 (Billing)
+* Store Layout
+
+Store 2:
+
+* Entry 1
+* Entry 2
+* Zone
+* Billing Area
+* Store Layout
+
+Requirements:
+
+* Dynamic camera discovery
+* Dynamic zone discovery
+* Dynamic store discovery
+* Dynamic layout configuration
+
+Never hardcode:
+
+entry.mp4
+floor.mp4
+billing.mp4
+
+Support:
+
+* 1 Store
+* 10 Stores
+* 100 Stores
+* 1000 Stores
+
+=========================================================
+BUSINESS OBJECTIVE
+==================
+
+North Star Metric:
+
+Store Conversion Rate
+
+Conversion Rate =
+Purchasers ÷ Unique Visitors
+
+Generate:
+
+* Unique Visitors
+* Purchasers
+* Conversion Rate
+* Queue Metrics
+* Dwell Metrics
+* Visitor Funnel
+* Visitor Journey
+* Heatmaps
+* Zone Performance
+* Operational Intelligence
+* Executive Insights
+
+=========================================================
+SYSTEM ARCHITECTURE
+===================
+
+Video Sources
+↓
+Detection Engine
+↓
+Tracking Engine
+↓
+Cross-Camera Identity Resolution
+↓
+Zone Mapping Engine
+↓
+Session Engine
+↓
+Event Engine
+↓
+Event Validation Layer
+↓
+Analytics Engine
+↓
+Insight Engine
+↓
+Prediction Engine
+↓
+FastAPI Backend
+↓
+Neo-Brutalist Intelligence Dashboard
+
+=========================================================
+COMPUTER VISION
+===============
+
+Use:
+
+* YOLOv11n or YOLOv8n
+* ByteTrack
+
+Capabilities:
+
+* Person Detection
+* Person Tracking
+* Visitor Tracking
+* Entry Detection
+* Exit Detection
+* Queue Detection
+* Staff Detection
+* Re-entry Detection
+
+Focus on:
+
+* Stability
+* Consistency
+* Explainability
+
+Avoid unnecessary model complexity.
+
+=========================================================
+CROSS CAMERA IDENTITY RESOLUTION
+================================
+
+Prevent duplicate counting.
+
+A visitor moving through:
+
+Entry
+↓
+Zone
+↓
+Billing
+
+must remain one visitor.
+
+Use:
+
+* Temporal Correlation
+* Appearance Embeddings
+* Similarity Matching
+* Confidence Scoring
+
+Generate stable identities.
+
+=========================================================
+SESSIONIZATION ENGINE
+=====================
+
+Lifecycle:
+
+ENTRY
+↓
+ZONE_VISIT
+↓
+ZONE_DWELL
+↓
+BILLING_VISIT
+↓
+PURCHASE
+↓
+EXIT
+
+Generate complete visitor journeys.
+
+Analytics must be session-based.
+
+Never rely solely on event counts.
+
+=========================================================
+REENTRY DETECTION
+=================
+
+Support:
+
+* 5 Minutes
+* 10 Minutes
+* 15 Minutes
+
+Generate:
+
+REENTRY
+
+instead of:
+
+NEW_ENTRY
+
+when applicable.
+
+=========================================================
+STAFF DETECTION
+===============
+
+Detect staff using explainable heuristics:
+
+* Long Presence
+* Frequent Backroom Visits
+* Repeated Billing Visits
+* Appears Before Opening
+* Appears After Closing
+
+Generate:
+
+is_staff = true
+
+Exclude staff from:
+
+* Conversion
+* Funnel
+* Visitor Metrics
+* Heatmaps
+
+=========================================================
+GROUP ENTRY HANDLING
+====================
+
+Support:
+
+* Families
+* Friends
+* Shopping Groups
+
+Count individuals separately.
+
+Prevent undercounting.
+
+=========================================================
+ZONE INTELLIGENCE
+=================
+
+Use actual store layouts.
+
+Support:
+
+* Skincare
+* Makeup
+* Haircare
+* Fragrance
+* Beauty
+* Mens
+* Loreal
+* Foxtal
+* Aqualogica
+* Minimalist
+* Accessories
+* Billing
+
+Never use:
+
+ZONE_A
+ZONE_B
+ZONE_C
+
+Use business-friendly labels.
+
+=========================================================
+EVENT ENGINE
+============
+
+Generate:
+
+ENTRY
+EXIT
+REENTRY
+
+ZONE_ENTER
+ZONE_EXIT
+ZONE_DWELL
+
+QUEUE_JOIN
+QUEUE_EXIT
+QUEUE_ABANDON
+
+BILLING_VISIT
+PURCHASE
+
+STAFF_DETECTED
+
+ANOMALY_DETECTED
+
+CAMERA_DEGRADED
+CAMERA_STALE
+
+Every event must contain:
+
+* event_id
+* timestamp
+* store_id
+* camera_id
+* visitor_id
+* event_type
+* confidence_score
+* metadata
+
+=========================================================
+CONFIDENCE FRAMEWORK
+====================
+
+Every subsystem must expose confidence.
+
+Include:
+
+* Detection Confidence
+* Tracking Confidence
+* Identity Confidence
+* Session Confidence
+* Zone Confidence
+* Purchase Confidence
+* Anomaly Confidence
+* Store Confidence
+
+=========================================================
+ANALYTICS ENGINE
+================
+
+Generate:
+
+* Unique Visitors
+* Returning Visitors
+* Repeat Visitors
+* Visitor Growth
+* Traffic Distribution
+* Peak Occupancy
+* Average Dwell Time
+* Queue Metrics
+* Conversion Metrics
+* Zone Performance
+
+Everything must be computed from events.
+
+=========================================================
+FUNNEL ANALYTICS
+================
+
+ENTRY
+↓
+ZONE_VISIT
+↓
+BILLING_VISIT
+↓
+PURCHASE
+
+Calculate:
+
+* Conversion %
+* Drop-Off %
+* Leakage %
+* Funnel Efficiency
+
+Session-based only.
+
+=========================================================
+POS CORRELATION
+===============
+
+Support:
+
+Billing Visit
++
+POS Transaction
+===============
+
+Purchase
+
+Use configurable windows.
+
+Generate confidence scores.
+
+=========================================================
+QUEUE ANALYTICS
+===============
+
+Generate:
+
+* Queue Length
+* Queue Wait Time
+* Queue Abandonment
+* Queue Congestion
+* Queue Efficiency
+
+Generate queue health metrics.
+
+=========================================================
+HEATMAP ENGINE
+==============
+
+Generate:
+
+* Visitor Density Heatmap
+* Dwell Heatmap
+* Traffic Heatmap
+* Occupancy Heatmap
+* Conversion Heatmap
+* Dead Zone Heatmap
+
+Overlay on actual layouts.
+
+=========================================================
+ANOMALY DETECTION
+=================
+
+Detect:
+
+* Queue Spike
+* Conversion Drop
+* Dead Zone
+* Occupancy Surge
+* Camera Failure
+* Frozen Feed
+* Stale Feed
+* Traffic Drop
+* Abnormal Traffic Pattern
+* Unauthorized Backroom Access
+
+Every anomaly must include:
+
+* Severity
+* Confidence
+* Root Cause
+* Impact
+* Suggested Action
+
+=========================================================
+AI INSIGHT ENGINE
+=================
+
+Generate natural-language insights.
+
+Examples:
+
+* Skincare attracts traffic but converts poorly.
+* Queue abandonment increased by 18%.
+* Billing congestion impacts revenue.
+* Store 2 outperformed Store 1.
+
+=========================================================
+AI RECOMMENDATION ENGINE
+========================
+
+Generate actions.
+
+Examples:
+
+* Open another billing counter.
+* Increase staffing during peak hours.
+* Improve visibility of low-performing zones.
+* Reposition promotional displays.
+
+=========================================================
+EXECUTIVE SUMMARY ENGINE
+========================
+
+Generate:
+
+* Daily Report
+* Weekly Report
+* Monthly Report
+
+Include:
+
+* Visitors
+* Purchases
+* Conversion
+* Queue Metrics
+* Top Zones
+* Risks
+* Recommendations
+
+=========================================================
+STORE DIGITAL TWIN
+==================
+
+Build an interactive operations control center.
+
+Display:
+
+* Store Layout
+* Live Visitors
+* Visitor Paths
+* Occupancy
+* Active Zones
+* Queue Area
+* Heatmaps
+
+This must be a primary differentiator.
+
+=========================================================
+VIDEO EVIDENCE SYSTEM
+=====================
+
+Allow:
+
+Alert
+↓
+Open Related Video
+↓
+Open Timeline
+↓
+Open Visitor Journey
+↓
+Open Related Events
+
+Every anomaly must be explainable through evidence.
+
+=========================================================
+PREDICTIVE ANALYTICS
+====================
+
+Forecast:
+
+* Traffic
+* Conversion
+* Queue Length
+* Peak Hours
+* Staffing Needs
+* Zone Demand
+
+Display confidence intervals.
+
+=========================================================
+BUSINESS KPI FRAMEWORK
+======================
+
+Generate:
+
+* Store Health Score
+* Zone Productivity Score
+* Customer Engagement Score
+* Queue Health Score
+* Operational Efficiency Score
+* Conversion Health Score
+
+Provide formulas and explainability.
+
+=========================================================
+MULTI-STORE ANALYTICS
+=====================
+
+Support:
+
+* Store Comparison
+* Daily Comparison
+* Weekly Comparison
+* Historical Benchmarking
+
+=========================================================
+REVIEWER CENTER
+===============
+
+Dedicated reviewer page.
+
+Display:
+
+* Architecture Diagram
+* Event Flow
+* Database Schema
+* API Status
+* Health Status
+* Analytics Summary
+* Detection Summary
+* Design Decisions
+
+Allow reviewers to understand the solution in under 2 minutes.
+
+=========================================================
+DEMO MODE
+=========
+
+Support:
+
+* Replay Store Activity
+* 1x Playback
+* 2x Playback
+* 4x Playback
+* 8x Playback
+* Jump To Event
+* Jump To Purchase
+* Jump To Anomaly
+
+=========================================================
+FASTAPI BACKEND
+===============
+
+Endpoints:
+
+/health
+
+/events/ingest
+
+/stores/{store_id}/metrics
+
+/stores/{store_id}/funnel
+
+/stores/{store_id}/heatmap
+
+/stores/{store_id}/anomalies
+
+/stores/{store_id}/zones
+
+/stores/{store_id}/visitors
+
+/stores/{store_id}/insights
+
+Full OpenAPI documentation.
+
+=========================================================
+DATABASE
+========
+
+PostgreSQL
+
+Tables:
+
+* stores
+* cameras
+* zones
+* visitors
+* sessions
+* events
+* funnels
+* heatmaps
+* metrics
+* anomalies
+* insights
+
+Use:
+
+* Indexing
+* Constraints
+* Migrations
+* Query Optimization
+
+=========================================================
+ENTERPRISE UI PHILOSOPHY
+========================
+
+Primary Goal:
+
+Clarity over Decoration.
+
+The reviewer must understand:
+
+* Conversion
+* Visitors
+* Queue Issues
+* Store Health
+* Active Risks
+
+within 30 seconds.
+
+=========================================================
+DESIGN STYLE
+============
+
+Theme:
+
+Professional Neo-Brutalism
+
+NOT playful Neo-Brutalism.
+
+NOT cartoon Neo-Brutalism.
+
+NOT startup landing-page Neo-Brutalism.
+
+Use:
+
+80% Enterprise Analytics Platform
+20% Neo-Brutalist Character
+
+Inspired by:
+
+* Stripe
+* Linear
+* Datadog
+* Retool
+* Notion
+
+=========================================================
+VISUAL SYSTEM
+=============
+
+Background:
+
+* White
+* Off White
+* Light Gray
+
+Cards:
+
+* White
+* 2px Black Border
+* Sharp Corners
+* Medium Shadow
+
+Colors:
+
+* Green = Healthy
+* Amber = Warning
+* Red = Critical
+* Blue = Information
+
+Avoid rainbow dashboards.
+
+Typography:
+
+* Inter
+* Geist
+* IBM Plex Sans
+
+=========================================================
+DASHBOARD MODULES
+=================
+
+* Executive Overview
+* Live Store Status
+* Digital Twin
+* Visitor Analytics
+* Journey Analytics
+* Funnel Analytics
+* Zone Analytics
+* Queue Analytics
+* Heatmaps
+* Camera Health
+* Anomaly Center
+* AI Insights
+* AI Recommendations
+* Store Comparison
+* Reviewer Center
+* System Health
+
+=========================================================
+OBSERVABILITY
+=============
+
+Implement:
+
+* Structured Logging
+* Tracing
+* Metrics
+* Health Checks
+* Error Monitoring
+* Audit Logs
+
+=========================================================
+SECURITY
+========
+
+Implement:
+
+* Input Validation
+* Rate Limiting
+* Secrets Management
+* Environment Isolation
+* Authentication-Ready Architecture
+* RBAC Design
+
+=========================================================
+FAILURE RECOVERY
+================
+
+Implement:
+
+* Retry Logic
+* Graceful Degradation
+* Dead Letter Queue Pattern
+* Automatic Recovery
+* Partial Processing Support
+
+=========================================================
+EDGE CASE MATRIX
+================
+
+Handle:
+
+* Empty Store
+* No Visitors
+* Camera Offline
+* Camera Freeze
+* Partial Camera Failure
+* Sudden FPS Drop
+* Crowd Entry
+* Crowd Exit
+* Group Entry
+* Group Exit
+* Visitor Occlusion
+* Visitor Reappearance
+* Staff Misclassification
+* Simultaneous Entry/Exit
+* Crossing Visitor Paths
+* Long Dwell Without Purchase
+* Billing Visit Without Purchase
+* Purchase Without Visible Queue
+* Corrupted Video
+* Missing Frames
+* Variable Frame Rates
+
+=========================================================
+TESTING
+=======
+
+Include:
+
+* Unit Tests
+* Integration Tests
+* API Tests
+* Analytics Tests
+* Edge Case Tests
+* End-to-End Tests
+
+Target:
+
+80%+ Coverage
+
+=========================================================
+DOCUMENTATION
+=============
+
+Generate:
+
+README.md
+
+DESIGN.md
+
+CHOICES.md
+
+ARCHITECTURE.md
+
+DEPLOYMENT.md
+
+SCALING.md
+
+Include:
+
+* Tradeoffs
+* Alternatives Considered
+* Failure Handling
+* Edge Cases
+* Architecture Reasoning
+
+=========================================================
+DEPLOYMENT
+==========
+
+Must run using:
+
+docker compose up
+
+Single command.
+
+No manual setup.
+
+No manual intervention.
+
+=========================================================
+ABSOLUTE REQUIREMENTS
+=====================
+
+No hardcoded:
+
+* Visitor Counts
+* Conversion Rates
+* Funnel Metrics
+* Heatmaps
+* Anomalies
+* Insights
+
+Everything must be derived from actual videos and actual event processing.
+
+Outputs must change when inputs change.
+
+=========================================================
+FINAL OBJECTIVE
+===============
+
+Build a submission that demonstrates:
+
+* Strong Computer Vision
+* Strong Backend Engineering
+* Strong System Design
+* Strong Analytics
+* Strong Product Thinking
+* Strong Documentation
+* Strong Business Understanding
+* Strong Production Readiness
+
+The final platform should feel like a commercial retail intelligence product that could realistically be sold to a national retail chain and should clearly stand out among the top submissions in the Purplle Tech Challenge 2026.

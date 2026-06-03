@@ -3,20 +3,44 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Purplle Store Intelligence Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: events
+    description: Event ingestion
+  - name: stores
+    description: Store analytics
+  - name: metrics
+    description: Store metrics
+  - name: funnel
+    description: Visitor funnel analytics
+  - name: zones
+    description: Zone analytics
+  - name: visitors
+    description: Visitor analytics
+  - name: queue
+    description: Queue analytics
+  - name: anomalies
+    description: Anomaly detection
+  - name: insights
+    description: AI insights and recommendations
+  - name: heatmap
+    description: Heatmap data
+  - name: cameras
+    description: Camera health
+  - name: pipeline
+    description: Detection pipeline
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +48,988 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /events/ingest:
+    post:
+      operationId: ingestEvent
+      tags: [events]
+      summary: Ingest a detection event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "201":
+          description: Event ingested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "400":
+          description: Invalid event
+
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List recent events
+      parameters:
+        - name: store_id
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: event_type
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+        - name: offset
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Events list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventList"
+
+  /stores:
+    get:
+      operationId: listStores
+      tags: [stores]
+      summary: List all stores
+      responses:
+        "200":
+          description: Stores list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreList"
+
+  /stores/{storeId}/metrics:
+    get:
+      operationId: getStoreMetrics
+      tags: [metrics]
+      summary: Get real-time store metrics
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Store metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreMetrics"
+
+  /stores/{storeId}/funnel:
+    get:
+      operationId: getStoreFunnel
+      tags: [funnel]
+      summary: Get visitor conversion funnel
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Funnel data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FunnelData"
+
+  /stores/{storeId}/zones:
+    get:
+      operationId: getStoreZones
+      tags: [zones]
+      summary: Get zone analytics
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Zone analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZoneAnalyticsList"
+
+  /stores/{storeId}/visitors:
+    get:
+      operationId: getStoreVisitors
+      tags: [visitors]
+      summary: Get visitor analytics and sessions
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Visitor data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VisitorAnalytics"
+
+  /stores/{storeId}/queue:
+    get:
+      operationId: getStoreQueue
+      tags: [queue]
+      summary: Get queue analytics
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Queue analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueueAnalytics"
+
+  /stores/{storeId}/anomalies:
+    get:
+      operationId: getStoreAnomalies
+      tags: [anomalies]
+      summary: Get detected anomalies
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: severity
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: resolved
+          in: query
+          schema:
+            type: ["boolean", "null"]
+        - name: limit
+          in: query
+          schema:
+            type: ["integer", "null"]
+      responses:
+        "200":
+          description: Anomalies list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnomalyList"
+
+  /stores/{storeId}/insights:
+    get:
+      operationId: getStoreInsights
+      tags: [insights]
+      summary: Get AI-generated insights and recommendations
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Insights and recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightData"
+
+  /stores/{storeId}/heatmap:
+    get:
+      operationId: getStoreHeatmap
+      tags: [heatmap]
+      summary: Get heatmap data for store layout
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: query
+          description: "dwell | traffic | conversion"
+          schema:
+            type: ["string", "null"]
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Heatmap data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HeatmapData"
+
+  /stores/{storeId}/cameras:
+    get:
+      operationId: getStoreCameras
+      tags: [cameras]
+      summary: Get camera health status
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Camera health data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CameraHealthList"
+
+  /stores/{storeId}/timeline:
+    get:
+      operationId: getStoreTimeline
+      tags: [visitors]
+      summary: Get hourly traffic timeline
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Hourly timeline
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimelineList"
+
+  /overview:
+    get:
+      operationId: getOverview
+      tags: [metrics]
+      summary: Get multi-store executive overview
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: ["string", "null"]
+        - name: to
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Executive overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OverviewData"
+
+  /pipeline/status:
+    get:
+      operationId: getPipelineStatus
+      tags: [pipeline]
+      summary: Get detection pipeline status
+      responses:
+        "200":
+          description: Pipeline status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineStatus"
+
+  /pipeline/run:
+    post:
+      operationId: runPipeline
+      tags: [pipeline]
+      summary: Trigger detection pipeline run
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PipelineRunInput"
+      responses:
+        "202":
+          description: Pipeline run started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineRunResult"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
+        version:
+          type: string
+        uptime:
+          type: number
+        database:
+          type: string
 
+    EventInput:
+      type: object
+      required: [store_id, camera_id, visitor_id, event_type, timestamp]
+      properties:
+        event_id:
+          type: ["string", "null"]
+        store_id:
+          type: string
+        camera_id:
+          type: string
+        visitor_id:
+          type: string
+        event_type:
+          type: string
+        timestamp:
+          type: string
+        zone_id:
+          type: ["string", "null"]
+        dwell_ms:
+          type: ["integer", "null"]
+        is_staff:
+          type: boolean
+        confidence:
+          type: number
+        metadata:
+          type: ["object", "null"]
+
+    Event:
+      type: object
+      required: [id, store_id, camera_id, visitor_id, event_type, timestamp]
+      properties:
+        id:
+          type: integer
+        event_id:
+          type: string
+        store_id:
+          type: string
+        camera_id:
+          type: string
+        visitor_id:
+          type: string
+        event_type:
+          type: string
+        timestamp:
+          type: string
+        zone_id:
+          type: ["string", "null"]
+        dwell_ms:
+          type: ["integer", "null"]
+        is_staff:
+          type: boolean
+        confidence:
+          type: number
+        metadata:
+          type: ["object", "null"]
+        created_at:
+          type: string
+
+    EventList:
+      type: object
+      required: [events, total]
+      properties:
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/Event"
+        total:
+          type: integer
+
+    Store:
+      type: object
+      required: [store_id, name]
+      properties:
+        store_id:
+          type: string
+        name:
+          type: string
+        city:
+          type: ["string", "null"]
+        status:
+          type: string
+        total_visitors_today:
+          type: integer
+        conversion_rate:
+          type: number
+        health_score:
+          type: number
+
+    StoreList:
+      type: object
+      required: [stores]
+      properties:
+        stores:
+          type: array
+          items:
+            $ref: "#/components/schemas/Store"
+
+    StoreMetrics:
+      type: object
+      required: [store_id, unique_visitors, conversion_rate, avg_dwell_ms]
+      properties:
+        store_id:
+          type: string
+        unique_visitors:
+          type: integer
+        staff_count:
+          type: integer
+        active_visitors:
+          type: integer
+        conversion_rate:
+          type: number
+        purchasers:
+          type: integer
+        avg_dwell_ms:
+          type: integer
+        peak_occupancy:
+          type: integer
+        returning_visitors:
+          type: integer
+        reentry_count:
+          type: integer
+        total_transactions:
+          type: integer
+        total_revenue:
+          type: number
+        health_score:
+          type: number
+        period_from:
+          type: ["string", "null"]
+        period_to:
+          type: ["string", "null"]
+
+    FunnelStage:
+      type: object
+      required: [stage, label, count, pct_of_entry, drop_off_pct]
+      properties:
+        stage:
+          type: string
+        label:
+          type: string
+        count:
+          type: integer
+        pct_of_entry:
+          type: number
+        drop_off_pct:
+          type: number
+
+    FunnelData:
+      type: object
+      required: [store_id, stages, conversion_rate, leakage_pct]
+      properties:
+        store_id:
+          type: string
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/FunnelStage"
+        conversion_rate:
+          type: number
+        leakage_pct:
+          type: number
+        funnel_efficiency:
+          type: number
+
+    ZoneAnalytics:
+      type: object
+      required: [zone_id, zone_name, zone_type, visitor_count, avg_dwell_ms, conversion_rate]
+      properties:
+        zone_id:
+          type: string
+        zone_name:
+          type: string
+        zone_type:
+          type: string
+        is_revenue_zone:
+          type: boolean
+        visitor_count:
+          type: integer
+        avg_dwell_ms:
+          type: integer
+        total_dwell_ms:
+          type: integer
+        conversion_rate:
+          type: number
+        productivity_score:
+          type: number
+        peak_hour:
+          type: ["integer", "null"]
+        engagement_rate:
+          type: number
+
+    ZoneAnalyticsList:
+      type: object
+      required: [store_id, zones]
+      properties:
+        store_id:
+          type: string
+        zones:
+          type: array
+          items:
+            $ref: "#/components/schemas/ZoneAnalytics"
+
+    VisitorSession:
+      type: object
+      required: [visitor_id, entry_time, zones_visited, is_converted, is_staff]
+      properties:
+        visitor_id:
+          type: string
+        entry_time:
+          type: string
+        exit_time:
+          type: ["string", "null"]
+        dwell_ms:
+          type: ["integer", "null"]
+        zones_visited:
+          type: array
+          items:
+            type: string
+        is_converted:
+          type: boolean
+        is_staff:
+          type: boolean
+        is_reentry:
+          type: boolean
+        transaction_amount:
+          type: ["number", "null"]
+        gender_pred:
+          type: ["string", "null"]
+        age_bucket:
+          type: ["string", "null"]
+
+    VisitorAnalytics:
+      type: object
+      required: [store_id, total_visitors, sessions, demographics]
+      properties:
+        store_id:
+          type: string
+        total_visitors:
+          type: integer
+        returning_visitors:
+          type: integer
+        avg_dwell_ms:
+          type: integer
+        sessions:
+          type: array
+          items:
+            $ref: "#/components/schemas/VisitorSession"
+        demographics:
+          $ref: "#/components/schemas/Demographics"
+
+    Demographics:
+      type: object
+      properties:
+        gender_distribution:
+          type: object
+        age_distribution:
+          type: object
+        group_visits:
+          type: integer
+
+    QueueAnalytics:
+      type: object
+      required: [store_id, avg_queue_length, avg_wait_ms, abandonment_rate, peak_queue_depth]
+      properties:
+        store_id:
+          type: string
+        avg_queue_length:
+          type: number
+        avg_wait_ms:
+          type: integer
+        abandonment_rate:
+          type: number
+        peak_queue_depth:
+          type: integer
+        total_queue_joins:
+          type: integer
+        total_abandonments:
+          type: integer
+        queue_efficiency:
+          type: number
+        queue_health_score:
+          type: number
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/QueueTimePoint"
+
+    QueueTimePoint:
+      type: object
+      required: [timestamp, queue_depth, wait_ms]
+      properties:
+        timestamp:
+          type: string
+        queue_depth:
+          type: integer
+        wait_ms:
+          type: integer
+
+    Anomaly:
+      type: object
+      required: [id, store_id, anomaly_type, severity, confidence, detected_at, description]
+      properties:
+        id:
+          type: integer
+        store_id:
+          type: string
+        camera_id:
+          type: ["string", "null"]
+        anomaly_type:
+          type: string
+        severity:
+          type: string
+        confidence:
+          type: number
+        detected_at:
+          type: string
+        resolved_at:
+          type: ["string", "null"]
+        description:
+          type: string
+        root_cause:
+          type: ["string", "null"]
+        impact:
+          type: ["string", "null"]
+        suggested_action:
+          type: ["string", "null"]
+        metadata:
+          type: ["object", "null"]
+
+    AnomalyList:
+      type: object
+      required: [anomalies, total]
+      properties:
+        anomalies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Anomaly"
+        total:
+          type: integer
+
+    Insight:
+      type: object
+      required: [id, type, title, description, priority]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        priority:
+          type: string
+        metric_value:
+          type: ["number", "null"]
+        metric_label:
+          type: ["string", "null"]
+        trend:
+          type: ["string", "null"]
+
+    Recommendation:
+      type: object
+      required: [id, title, description, impact, effort]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        impact:
+          type: string
+        effort:
+          type: string
+        category:
+          type: string
+
+    InsightData:
+      type: object
+      required: [store_id, insights, recommendations, executive_summary]
+      properties:
+        store_id:
+          type: string
+        insights:
+          type: array
+          items:
+            $ref: "#/components/schemas/Insight"
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Recommendation"
+        executive_summary:
+          type: string
+        store_health_score:
+          type: number
+        generated_at:
+          type: string
+
+    HeatmapCell:
+      type: object
+      required: [zone_id, zone_name, x, y, value, normalized]
+      properties:
+        zone_id:
+          type: string
+        zone_name:
+          type: string
+        x:
+          type: number
+        y:
+          type: number
+        width:
+          type: number
+        height:
+          type: number
+        value:
+          type: number
+        normalized:
+          type: number
+
+    HeatmapData:
+      type: object
+      required: [store_id, type, cells]
+      properties:
+        store_id:
+          type: string
+        type:
+          type: string
+        cells:
+          type: array
+          items:
+            $ref: "#/components/schemas/HeatmapCell"
+        max_value:
+          type: number
+        layout_width:
+          type: number
+        layout_height:
+          type: number
+
+    CameraHealth:
+      type: object
+      required: [camera_id, store_id, status, last_event_at]
+      properties:
+        camera_id:
+          type: string
+        store_id:
+          type: string
+        camera_type:
+          type: string
+        status:
+          type: string
+        last_event_at:
+          type: ["string", "null"]
+        event_count:
+          type: integer
+        fps_estimate:
+          type: ["number", "null"]
+        uptime_pct:
+          type: number
+
+    CameraHealthList:
+      type: object
+      required: [store_id, cameras]
+      properties:
+        store_id:
+          type: string
+        cameras:
+          type: array
+          items:
+            $ref: "#/components/schemas/CameraHealth"
+
+    TimelinePoint:
+      type: object
+      required: [hour, visitors, conversions]
+      properties:
+        hour:
+          type: string
+        visitors:
+          type: integer
+        conversions:
+          type: integer
+        avg_queue_depth:
+          type: number
+
+    TimelineList:
+      type: object
+      required: [store_id, points]
+      properties:
+        store_id:
+          type: string
+        points:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelinePoint"
+
+    StoreOverview:
+      type: object
+      required: [store_id, name, unique_visitors, conversion_rate, health_score]
+      properties:
+        store_id:
+          type: string
+        name:
+          type: string
+        city:
+          type: ["string", "null"]
+        unique_visitors:
+          type: integer
+        conversion_rate:
+          type: number
+        avg_dwell_ms:
+          type: integer
+        anomaly_count:
+          type: integer
+        health_score:
+          type: number
+        status:
+          type: string
+
+    OverviewData:
+      type: object
+      required: [total_visitors, total_conversions, avg_conversion_rate, stores]
+      properties:
+        total_visitors:
+          type: integer
+        total_conversions:
+          type: integer
+        avg_conversion_rate:
+          type: number
+        total_revenue:
+          type: number
+        active_anomalies:
+          type: integer
+        stores:
+          type: array
+          items:
+            $ref: "#/components/schemas/StoreOverview"
+        top_performing_store:
+          type: ["string", "null"]
+        generated_at:
+          type: string
+
+    PipelineStatus:
+      type: object
+      required: [status, processed_files, total_events, last_run_at]
+      properties:
+        status:
+          type: string
+        processed_files:
+          type: integer
+        total_events:
+          type: integer
+        last_run_at:
+          type: ["string", "null"]
+        stores_processed:
+          type: array
+          items:
+            type: string
+        errors:
+          type: array
+          items:
+            type: string
+
+    PipelineRunInput:
+      type: object
+      properties:
+        store_ids:
+          type: ["array", "null"]
+          items:
+            type: string
+        force_reprocess:
+          type: ["boolean", "null"]
+
+    PipelineRunResult:
+      type: object
+      required: [job_id, status, message]
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+        estimated_duration_s:
+          type: ["integer", "null"]

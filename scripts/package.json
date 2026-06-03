@@ -5,10 +5,17 @@
   "type": "module",
   "scripts": {
     "hello": "tsx ./src/hello.ts",
+    "seed-rich": "tsx ./src/seed-rich.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@workspace/db": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/uuid": "^10.0.0",
     "tsx": "catalog:"
   }
 }

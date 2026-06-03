@@ -1,0 +1,5 @@
+- [Orval hook calling pattern](orval-hook-pattern.md) — `useGetStoreX(storeId, undefined, opts)`: second arg always undefined (no body), options third.
+- [Funnel pct_of_entry scale](funnel-scale.md) — API returns 0-100 (not 0-1); frontend uses value directly for CSS width %, never multiply by 100.
+- [Heatmap coordinate scale](heatmap-coords.md) — API returns x/y/width/height as 0-1 fractions; multiply by 100 for CSS `%` positioning.
+- [formatPercent vs raw drop_off](format-percent.md) — formatPercent() expects 0-1 fraction (multiplies ×100); API drop_off_pct is already 0-100, display as `${val.toFixed(1)}%`.
+- [Store ID normalization](store-id-norm.md) — sample data uses ST1076 vs store_1076; always normalize to store_1076 at ingest; run UPDATE if legacy rows exist.
