@@ -1,0 +1,5 @@
+attached_assets/CAM_1_-_zone_1780548142981.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/CAM_1_-_zone_1780548549836.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/CAM_2_-_zone_1780548110393.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/CAM_3_-_entry_1780548058790.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/CAM_5_-_billing_1780548033849.mp4 filter=lfs diff=lfs merge=lfs -text

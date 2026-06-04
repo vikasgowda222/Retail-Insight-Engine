@@ -70,6 +70,57 @@ router.get("/events", async (req, res): Promise<void> => {
   });
 });
 
+// GET /api/events/evidence — events with source video provenance
+router.get("/events/evidence", async (req, res): Promise<void> => {
+  const { store_id, camera_id } = req.query;
+  const limit = Math.min(parseInt(req.query.limit as string || "30"), 100);
+
+  const conditions: any[] = [
+    sql`metadata->>'source_video' IS NOT NULL`,
+  ];
+  if (store_id) conditions.push(eq(eventsTable.storeId, store_id as string));
+  if (camera_id) conditions.push(eq(eventsTable.cameraId, camera_id as string));
+
+  const events = await db.select().from(eventsTable)
+    .where(and(...conditions))
+    .orderBy(desc(eventsTable.timestamp))
+    .limit(limit);
+
+  const sources = Array.from(new Set(
+    events.map(e => (e.metadata as Record<string, unknown>)?.source_video as string).filter(Boolean)
+  ));
+
+  const cameras = Array.from(new Set(events.map(e => e.cameraId).filter(Boolean)));
+
+  res.json({
+    events: events.map(formatEvent),
+    sources,
+    cameras,
+    total: events.length,
+  });
+});
+
+// GET /api/events/sources — all unique source videos and cameras
+router.get("/events/sources", async (req, res): Promise<void> => {
+  const { store_id } = req.query;
+
+  const conditions: any[] = [sql`metadata->>'source_video' IS NOT NULL`];
+  if (store_id) conditions.push(eq(eventsTable.storeId, store_id as string));
+
+  const rows = await db.select({
+    source_video: sql<string>`metadata->>'source_video'`,
+    camera_id: eventsTable.cameraId,
+    event_count: sql<number>`count(*)::int`,
+    visitor_count: sql<number>`count(distinct visitor_id)::int`,
+    last_seen: sql<string>`max(timestamp)::text`,
+  }).from(eventsTable)
+    .where(and(...conditions))
+    .groupBy(sql`metadata->>'source_video'`, eventsTable.cameraId)
+    .orderBy(desc(sql`count(*)`));
+
+  res.json({ sources: rows });
+});
+
 function formatEvent(e: any) {
   return {
     id: e.id,

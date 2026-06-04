@@ -1,0 +1,159 @@
+=========================================================
+REAL DATASET EXECUTION REQUIREMENT
+=========================================================
+
+This platform must never depend on mocked data.
+
+All analytics, KPIs, heatmaps, funnels, anomalies,
+conversion metrics, dwell metrics, visitor journeys,
+queue metrics, health scores and AI insights must be
+generated from actual uploaded video datasets.
+
+The reviewer should be able to:
+
+1. Upload a completely new store dataset
+
+2. Upload:
+   - Store Layout
+   - Entry Camera Videos
+   - Zone Camera Videos
+   - Billing Camera Videos
+
+3. Click:
+   PROCESS STORE
+
+4. System automatically:
+
+   - Detects cameras
+   - Detects visitors
+   - Tracks visitors
+   - Creates sessions
+   - Maps visitors to zones
+   - Calculates dwell time
+   - Detects queue events
+   - Detects purchases
+   - Generates events
+   - Stores analytics
+   - Detects anomalies
+   - Generates AI insights
+   - Generates executive reports
+
+5. Dashboard updates automatically
+
+6. All metrics must change according to the uploaded videos.
+
+=========================================================
+REAL-TIME PROCESSING VIEW
+=========================================================
+
+Provide a dedicated Processing Center page.
+
+Show:
+
+- Uploaded videos
+- Processing status
+- Current stage
+- Frames processed
+- Events generated
+- Visitors detected
+- Active anomalies
+- Confidence scores
+- Processing logs
+
+Pipeline Visualization:
+
+Videos
+↓
+Detection
+↓
+Tracking
+↓
+Identity Resolution
+↓
+Zone Mapping
+↓
+Event Generation
+↓
+Analytics
+↓
+Insights
+↓
+Dashboard
+
+=========================================================
+DATA PROVENANCE
+=========================================================
+
+Every metric must be traceable.
+
+Example:
+
+Conversion Rate 18.7%
+
+Click Metric
+↓
+See Sessions
+↓
+See Events
+↓
+See Camera
+↓
+See Video Timestamp
+↓
+See Evidence Clip
+
+The reviewer must be able to verify exactly where every KPI originated.
+
+=========================================================
+VIDEO EVIDENCE MODE
+=========================================================
+
+For every anomaly, insight and KPI:
+
+Provide:
+
+- Source Camera
+- Source Timestamp
+- Source Session
+- Evidence Snapshot
+- Evidence Video Clip
+
+Examples:
+
+Queue Spike
+→ Show queue footage
+
+Conversion Drop
+→ Show affected sessions
+
+Dead Zone
+→ Show inactivity footage
+
+Billing Congestion
+→ Show billing camera clip
+
+=========================================================
+REVIEWER DEMO MODE
+=========================================================
+
+A reviewer must be able to:
+
+Upload New Dataset
+
+Process Dataset
+
+Watch Processing
+
+View Generated Events
+
+View Generated Analytics
+
+View Generated Heatmaps
+
+View Generated Insights
+
+View Generated Reports
+
+Without modifying code.
+
+Everything should work from the UI.

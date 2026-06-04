@@ -3,3 +3,7 @@
 - [Heatmap coordinate scale](heatmap-coords.md) — API returns x/y/width/height as 0-1 fractions; multiply by 100 for CSS `%` positioning.
 - [formatPercent vs raw drop_off](format-percent.md) — formatPercent() expects 0-1 fraction (multiplies ×100); API drop_off_pct is already 0-100, display as `${val.toFixed(1)}%`.
 - [Store ID normalization](store-id-norm.md) — sample data uses ST1076 vs store_1076; always normalize to store_1076 at ingest; run UPDATE if legacy rows exist.
+- [Pipeline progress tracking](pipeline-progress.md) — in-memory Map for ephemeral job progress; detect.py POSTs to /api/pipeline/progress every stage; frontend polls /api/pipeline/jobs/:jobId.
+- [Video provenance metadata](video-provenance.md) — every pipeline event stores source_video, source_frame, confidence, bbox in jsonb metadata; query via /api/events/evidence.
+- [Express 5 params typing](express-params-cast.md) — req.params values type as string|string[]; always cast with `as string` or use String() when passing to Map.get or sql template.
+- [pipeline_runs metadata column](pipeline-runs-metadata.md) — metadata jsonb column added via raw ALTER TABLE but NOT in Drizzle schema; avoid inserting it via ORM, only SQL.
