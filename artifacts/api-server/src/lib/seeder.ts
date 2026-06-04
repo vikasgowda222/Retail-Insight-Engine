@@ -195,7 +195,7 @@ async function processPOSTransactions(filePath: string) {
   }
 }
 
-async function generateSessionsFromEvents() {
+export async function generateSessionsFromEvents() {
   // Build sessions from ENTRY/EXIT events
   const entries = await db
     .select()
@@ -251,7 +251,7 @@ async function generateSessionsFromEvents() {
   }
 }
 
-async function correlatePOSWithSessions() {
+export async function correlatePOSWithSessions() {
   // For each transaction, find sessions within 5-minute window in billing zone
   const transactions = await db
     .select()

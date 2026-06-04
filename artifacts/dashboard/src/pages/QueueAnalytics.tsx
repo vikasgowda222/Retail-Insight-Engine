@@ -54,8 +54,8 @@ export default function QueueAnalytics() {
             <div className="flex items-center gap-3 mb-2 text-gray-600 font-bold uppercase text-xs tracking-wider">
               <Activity className="w-4 h-4" /> Queue Health
             </div>
-            <div className={`text-4xl font-black tabular-nums ${getHealthColor(data?.queue_health_score)}`}>
-              {Math.round(data?.queue_health_score || 0)}
+            <div className={`text-4xl font-black tabular-nums ${getHealthColor(data?.queue_health_score ?? data?.queue_efficiency)}`}>
+              {Math.round(data?.queue_health_score ??data?.queue_efficiency ??0)}
             </div>
           </NeoCard>
         </div>

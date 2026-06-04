@@ -7,6 +7,10 @@ import { readdirSync, statSync, existsSync, createReadStream, mkdirSync, renameS
 import { join, resolve, extname, basename } from "path";
 import multer from "multer";
 import { logger } from "../lib/logger";
+import {
+  generateSessionsFromEvents,
+  correlatePOSWithSessions,
+} from "../lib/seeder";
 
 const router: IRouter = Router();
 
@@ -182,23 +186,54 @@ router.post("/pipeline/trigger", async (req: Request, res: Response): Promise<vo
   const cmd = [
     "python3", JSON.stringify(DETECT_SCRIPT),
     "--job-id", jobId,
-    "--api-base", "http://localhost:8080/api",
+    "--api-base", "http://localhost:3000/api",
     storeFlag, filesFlag, forceFlag,
   ].filter(Boolean).join(" ");
 
   logger.info({ jobId, cmd }, "Spawning detection pipeline");
 
-  exec(cmd, { cwd: WORKSPACE_ROOT }, (err, stdout, stderr) => {
-    if (err) {
-      logger.warn({ err, jobId }, "Pipeline process error");
-      db.update(pipelineRunsTable)
-        .set({ status: "failed", completedAt: new Date() })
-        .where(sql`job_id = ${jobId}`)
-        .catch(() => {});
-    } else {
-      logger.info({ jobId, stdout: stdout.slice(-500) }, "Pipeline process complete");
-    }
-  });
+exec(cmd, { cwd: WORKSPACE_ROOT }, async (err, stdout, stderr) => {
+  if (err) {
+    logger.warn({ err, jobId }, "Pipeline process error");
+
+    db.update(pipelineRunsTable)
+      .set({
+        status: "failed",
+        completedAt: new Date(),
+      })
+      .where(sql`job_id = ${jobId}`)
+      .catch(() => {});
+  } else {
+    logger.info(
+      { jobId, stdout: stdout.slice(-500) },
+      "Pipeline process complete"
+    );
+
+try {
+  console.log("STEP 1");
+
+  await generateSessionsFromEvents();
+
+  console.log("STEP 2");
+
+  await correlatePOSWithSessions();
+
+  console.log("STEP 3");
+
+  logger.info(
+    { jobId },
+    "Session generation and POS correlation complete"
+  );
+} catch (e) {
+  console.error("SESSION ERROR:", e);
+
+  logger.error(
+    { e, jobId },
+    "Post-pipeline session generation failed"
+  );
+}
+  }
+});
 
   res.status(202).json({
     job_id: jobId,
@@ -219,6 +254,15 @@ router.post("/pipeline/progress", async (req: Request, res: Response): Promise<v
     confidence?: number; log?: string; current_file?: string; status?: string;
   };
 
+  console.log("PROGRESS RECEIVED:", {
+    job_id,
+    stage,
+    status,
+    frames_processed,
+    events_generated,
+  });
+
+  console.log("ACTIVE JOB EXISTS:", activeJobs.has(job_id));
   const existing = activeJobs.get(job_id);
   if (!existing) {
     res.json({ ok: true, warning: "job not found in memory" });
@@ -322,7 +366,7 @@ router.post("/pipeline/run", async (req: Request, res: Response): Promise<void> 
   await db.insert(pipelineRunsTable).values({ jobId, status: "running", startedAt: new Date() });
 
   const scriptPath = DETECT_SCRIPT;
-  const cmd = `python3 "${scriptPath}" --job-id ${jobId} --api-base http://localhost:8080/api 2>&1`;
+  const cmd = `python3 "${scriptPath}" --job-id ${jobId} --api-base http://localhost:3000/api 2>&1`;
   exec(cmd, { cwd: WORKSPACE_ROOT }, (err, stdout) => {
     if (err) logger.warn({ err, jobId }, "Legacy pipeline error");
     else logger.info({ jobId, out: stdout.slice(-300) }, "Legacy pipeline done");

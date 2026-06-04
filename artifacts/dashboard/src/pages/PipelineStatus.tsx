@@ -68,13 +68,22 @@ export default function PipelineStatus() {
   const fileRef  = useRef<HTMLInputElement>(null);
 
   // Load video library
-  const loadVideos = useCallback(async () => {
-    try {
-      const r   = await fetch("/api/pipeline/videos");
-      const d   = await r.json();
-      setVideos(d.videos || []);
-    } catch { /* ignore */ }
-  }, []);
+const loadVideos = useCallback(async () => {
+  try {
+    const r = await fetch("/api/pipeline/videos");
+
+    console.log("VIDEO STATUS:", r.status);
+
+    const d = await r.json();
+
+    console.log("VIDEO RESPONSE:", d);
+    console.log("VIDEO COUNT:", d?.videos?.length);
+
+    setVideos(d.videos || []);
+  } catch (e) {
+    console.error("VIDEO ERROR:", e);
+  }
+}, []);
 
   useEffect(() => {
     loadVideos();

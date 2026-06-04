@@ -9,6 +9,7 @@ export default function Overview() {
   const { data, isLoading, error } = useGetOverview(undefined, {
     query: { queryKey: getGetOverviewQueryKey() },
   });
+console.log("OVERVIEW RESPONSE:", data);
 
   if (isLoading) {
     return (
@@ -83,7 +84,7 @@ export default function Overview() {
                 </tr>
               </thead>
               <tbody>
-                {data.stores.map((store) => (
+                {(data?.stores ?? []).map((store) => (
                   <tr key={store.store_id} className="border-b-2 border-black last:border-b-0 hover:bg-gray-50 transition-colors">
                     <td className="p-4 border-r-2 border-black font-bold">
                       {store.name}
